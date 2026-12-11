@@ -1,5 +1,16 @@
 [
   {
+    "id": "ley-de-rescate-economico-2026",
+    "titulo": "Ley de Rescate Económico: impactos, lo positivo y lo negativo",
+    "fecha": "2026-12",
+    "linea": "Finanzas públicas",
+    "tipo": "Informe",
+    "resumen": "La situación fiscal que motiva el proyecto, cómo pesa la deuda en el presupuesto y un balance de lo positivo y lo negativo del texto radicado para primer debate.",
+    "enlace": "",
+    "publicado": true,
+    "archivo": "/informes/ley-de-rescate-economico-2026.pdf"
+  },
+  {
     "id": "balance-acuerdo-final-2016-2026",
     "titulo": "Balance de la implementación del Acuerdo Final, 2016-2026",
     "fecha": "2026-11",
@@ -20,16 +31,5 @@
     "enlace": "",
     "publicado": true,
     "archivo": "/informes/contratacion-acuerdo-de-paz-2016-2026.pdf"
-  },
-  {
-    "id": "pensiones-y-elecciones",
-    "titulo": "Pensiones y elecciones",
-    "fecha": "2024-06",
-    "linea": "Finanzas públicas",
-    "tipo": "Libro",
-    "resumen": "La reforma pensional, sus efectos en el ahorro de los colombianos y la sostenibilidad del sistema. Prólogo de Julio César Iglesias.",
-    "enlace": "",
-    "publicado": true,
-    "archivo": ""
   }
 ]
