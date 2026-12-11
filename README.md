@@ -18,6 +18,7 @@ El sitio se publica como un Worker con archivos estáticos (`wrangler.jsonc`).
 - Build command: `node build.mjs`
 - Deploy command: `npx wrangler deploy`
 - Rama de producción: `main`
+- Vistas previas (Settings → Builds → Previews Base): Preview command `npx wrangler versions upload`, con las Preview URLs activadas en Domains
 
 ## Cómo publicar un informe
 
