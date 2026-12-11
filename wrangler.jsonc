@@ -1,0 +1,9 @@
+// Publicación en Cloudflare (Workers con archivos estáticos).
+// Cloudflare ejecuta `node build.mjs` y luego `npx wrangler deploy`, que sube la carpeta dist/.
+{
+  "name": "ideasparagobernar",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

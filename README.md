@@ -1,6 +1,6 @@
 # Sitio web de Ideas para Gobernar
 
-Código de www.ideasparagobernar.com. Es un sitio estático, sin dependencias, que publica Cloudflare Pages cada vez que cambia la rama `main`.
+Código de www.ideasparagobernar.com. Es un sitio estático, sin dependencias, que publica Cloudflare cada vez que cambia la rama `main`.
 
 ## Cómo se arma
 
@@ -10,10 +10,13 @@ Código de www.ideasparagobernar.com. Es un sitio estático, sin dependencias, q
 - `data/observatorios.json` lista los observatorios.
 - `data/config.json` guarda el correo y la dirección del formulario de Brevo (`brevoForm`).
 
-## Configuración en Cloudflare Pages
+## Configuración en Cloudflare
 
-- Comando de compilación: `node build.mjs`
-- Carpeta de salida: `dist`
+El sitio se publica como un Worker con archivos estáticos (`wrangler.jsonc`).
+
+- Nombre del proyecto: `ideasparagobernar` (debe coincidir con `name` en `wrangler.jsonc`)
+- Build command: `node build.mjs`
+- Deploy command: `npx wrangler deploy`
 - Rama de producción: `main`
 
 ## Cómo publicar un informe
