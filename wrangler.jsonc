@@ -1,11 +1,27 @@
-// Publicación en Cloudflare (Workers con archivos estáticos).
-// Cloudflare ejecuta `node build.mjs` y luego `npx wrangler deploy`, que sube la carpeta dist/.
+// Publicación en Cloudflare (Worker con archivos estáticos).
+// Cloudflare ejecuta `node build.mjs` y luego `npx wrangler deploy`, que sube dist/ y worker/index.js.
+// La clave de Brevo va como secreto BREVO_API_KEY en Cloudflare (Settings > Variables and Secrets), nunca aquí.
 {
   "name": "ideasparagobernar",
+  "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+  "previews": {
+    "vars": { "BREVO_LISTA_DESCARGAS": "", "BREVO_LISTA_BOLETIN": "", "BREVO_LISTA_POSTULACIONES": "",
+              "REMITENTE_CORREO": "contacto@ideasparagobernar.com", "REMITENTE_NOMBRE": "Ideas para Gobernar" }
+  },
+  "vars": {
+    "BREVO_LISTA_DESCARGAS": "",
+    "BREVO_LISTA_BOLETIN": "",
+    "BREVO_LISTA_POSTULACIONES": "",
+    "REMITENTE_CORREO": "contacto@ideasparagobernar.com",
+    "REMITENTE_NOMBRE": "Ideas para Gobernar"
   }
 }

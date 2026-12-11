@@ -18,9 +18,11 @@ const fechaLarga = (f) => { const [a, m] = f.split('-'); return `${MESES[+m - 1]
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function tarjetaInforme(i) {
-  const enlace = i.enlace
-    ? `<a class="boton contorno" href="${esc(i.enlace)}" target="_blank" rel="noopener">Descargar</a>`
-    : `<a class="boton contorno" href="mailto:${config.correo}?subject=${encodeURIComponent('Solicitud: ' + i.titulo)}">Solicitar</a>`;
+  const enlace = i.archivo
+    ? `<button type="button" class="boton contorno" data-informe="${esc(i.id)}">Descargar</button>`
+    : i.enlace
+      ? `<a class="boton contorno" href="${esc(i.enlace)}" target="_blank" rel="noopener">Descargar</a>`
+      : `<a class="boton contorno" href="mailto:${config.correo}?subject=${encodeURIComponent('Solicitud: ' + i.titulo)}">Solicitar</a>`;
   return `<article class="informe">
   <p class="antetitulo">${esc(i.linea)} · ${fechaLarga(i.fecha)}</p>
   <h3>${esc(i.titulo)}</h3>
@@ -78,4 +80,8 @@ for (const abs of recorrer(path.join(RAIZ, 'src/pages'))) {
   fs.writeFileSync(destino, pagina(path.relative(RAIZ, abs)));
   console.log('  ' + rel);
 }
+// Lista pública de informes descargables: la usan la ventana de descarga y el Worker que envía el correo.
+fs.mkdirSync(path.join(DIST, 'datos'), { recursive: true });
+fs.writeFileSync(path.join(DIST, 'datos/informes.json'), JSON.stringify(
+  informes.filter((i) => i.archivo).map(({ id, titulo, archivo }) => ({ id, titulo, archivo })), null, 2));
 console.log(`Listo: ${informes.length} informes publicados, ${observatorios.length} observatorios.`);

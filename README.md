@@ -18,6 +18,7 @@ El sitio se publica como un Worker con archivos estáticos (`wrangler.jsonc`).
 - Build command: `node build.mjs`
 - Deploy command: `npx wrangler deploy`
 - Rama de producción: `main`
+- Vistas previas: Cloudflare usa `npx wrangler preview`, que lee el bloque `previews` de `wrangler.jsonc` (variables sin recursos de producción).
 
 ## Cómo publicar un informe
 
@@ -28,3 +29,12 @@ El sitio se publica como un Worker con archivos estáticos (`wrangler.jsonc`).
 ## Cómo actualizar un tablero
 
 Reemplazar los JSON de `public/datos/<observatorio>/` con la nueva edición y abrir un pull request.
+
+## Descarga de informes con registro
+
+Los informes con `archivo` (un PDF en `public/informes/`) abren una ventana que pide nombre, correo y tipo de público. Al enviarla, el lector ve el informe y puede descargarlo, y el Worker (`worker/index.js`, ruta `/api/descarga`):
+
+1. Crea o actualiza el contacto en Brevo (listas `BREVO_LISTA_DESCARGAS` y, si acepta, `BREVO_LISTA_BOLETIN`; campos `FIRSTNAME`, `PUBLICO`, `ULTIMO_INFORME`).
+2. Le envía un correo desde contacto@ideasparagobernar.com con el enlace al informe.
+
+La clave de Brevo es el secreto `BREVO_API_KEY` en Cloudflare. Sin ella, el lector igual ve y descarga el informe, pero no se envía correo ni se guarda el contacto.

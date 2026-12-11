@@ -55,3 +55,27 @@ a.observatorio:hover p { color: var(--fondo); }
 @media (max-width: 860px) { .dos-graficas { grid-template-columns: minmax(0, 1fr); } }
 .metodo { max-width: 72ch; color: var(--tinta-suave); font-size: 15px; }
 .metodo h3 { color: var(--tinta); margin: 28px 0 8px; font-size: 18px; }
+
+/* Ventana de descarga de informes */
+.descarga [hidden] { display: none !important; }
+.descarga { width: min(880px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 0; padding: 0; background: var(--fondo); color: var(--tinta); }
+.descarga::backdrop { background: rgba(0, 0, 0, .6); }
+.descarga-cabeza { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; padding: 24px 24px 0; }
+.descarga-cabeza h2 { font-size: clamp(20px, 2.4vw, 26px); margin-top: 6px; }
+.cerrar { font: 300 32px/1 var(--sans); background: none; border: 0; color: var(--tinta); cursor: pointer; padding: 0 4px; }
+.form-descarga, .d-listo { padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+.d-intro, .d-aviso { color: var(--tinta-suave); margin: 0 0 6px; }
+.form-descarga label { font-size: 13px; font-weight: 600; }
+.form-descarga input[type=text], .form-descarga input[type=email], .form-descarga select { font: 500 16px var(--sans); padding: 12px 14px; border: 1.5px solid var(--linea); background: var(--fondo); color: var(--tinta); }
+.form-descarga .acepto { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--tinta-suave); line-height: 1.5; }
+.form-descarga .acepto input { margin-top: 4px; }
+.form-descarga .boton { align-self: flex-start; margin-top: 6px; }
+.form-descarga .form-estado { color: var(--tinta-suave); }
+.d-acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+#d-vista { width: 100%; height: min(70dvh, 760px); border: 1px solid var(--linea); background: var(--gris); }
+@media (max-width: 640px) { #d-vista { display: none; } }
+.campos-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; }
+.campos-2 > div { display: flex; flex-direction: column; gap: 10px; }
+.solo { display: flex; flex-direction: column; gap: 10px; }
+.form-descarga textarea, .form-descarga input[type=tel] { font: 500 16px var(--sans); padding: 12px 14px; border: 1.5px solid var(--linea); background: var(--fondo); color: var(--tinta); resize: vertical; }
+@media (max-width: 640px) { .campos-2 { grid-template-columns: minmax(0, 1fr); } }

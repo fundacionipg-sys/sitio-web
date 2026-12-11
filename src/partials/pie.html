@@ -17,6 +17,91 @@
     </div>
   </div>
 </footer>
+<dialog class="descarga" id="descarga" aria-labelledby="d-titulo">
+  <div class="descarga-cabeza">
+    <div>
+      <p class="antetitulo">Descargar informe</p>
+      <h2 id="d-titulo"></h2>
+    </div>
+    <button type="button" class="cerrar" id="d-cerrar" aria-label="Cerrar">×</button>
+  </div>
+  <form class="form-descarga" id="form-descarga">
+    <p class="d-intro">Déjanos tus datos y te enviamos también una copia a tu correo.</p>
+    <label for="d-nombre">Nombre</label>
+    <input id="d-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120">
+    <label for="d-correo">Correo electrónico</label>
+    <input id="d-correo" name="correo" type="email" autocomplete="email" required maxlength="160">
+    <label for="d-publico">¿Desde dónde nos lees?</label>
+    <select id="d-publico" name="publico" required>
+      <option value="">Selecciona una opción</option>
+      <option>Ciudadano</option>
+      <option>Estudiante o académico</option>
+      <option>Periodista o medio de comunicación</option>
+      <option>Servidor público o Congreso</option>
+      <option>Organización social o iglesia</option>
+      <option>Empresa o gremio</option>
+      <option>Otro</option>
+    </select>
+    <label class="acepto"><input type="checkbox" name="datos" value="1" required> Autorizo el tratamiento de mis datos personales según la Ley 1581 de 2012. Puedo pedir que los borren escribiendo a {{correo}}.</label>
+    <label class="acepto"><input type="checkbox" name="boletin" value="1"> Quiero recibir el boletín mensual con los nuevos informes.</label>
+    <input type="text" name="sitio_web" value="" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true">
+    <button class="boton" type="submit">Ver y descargar</button>
+    <p class="form-estado" id="d-estado" role="status"></p>
+  </form>
+  <div class="d-listo" id="d-listo" hidden>
+    <p class="d-aviso" id="d-aviso"></p>
+    <div class="d-acciones"><a class="boton" id="d-bajar" href="#" download>Descargar PDF</a><a class="boton contorno" id="d-abrir" href="#" target="_blank" rel="noopener">Abrir en otra pestaña</a></div>
+    <iframe id="d-vista" title="Vista previa del informe" loading="lazy"></iframe>
+  </div>
+</dialog>
+<dialog class="descarga" id="postulacion" aria-labelledby="p-titulo">
+  <div class="descarga-cabeza">
+    <div>
+      <p class="antetitulo" id="p-ante">Participa</p>
+      <h2 id="p-titulo"></h2>
+    </div>
+    <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+  </div>
+  <form class="form-descarga" id="form-postulacion">
+    <input type="hidden" name="tipo">
+    <p class="d-intro" id="p-intro"></p>
+    <div class="campos-2">
+      <div><label for="p-nombre">Nombre completo</label><input id="p-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120"></div>
+      <div><label for="p-correo">Correo electrónico</label><input id="p-correo" name="correo" type="email" autocomplete="email" required maxlength="160"></div>
+      <div><label for="p-telefono">Teléfono o WhatsApp (opcional)</label><input id="p-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="40"></div>
+      <div><label for="p-ciudad">Ciudad y país</label><input id="p-ciudad" name="ciudad" type="text" required maxlength="80"></div>
+    </div>
+    <div class="solo" data-solo="miembro">
+      <label for="p-ocupacion">Ocupación o profesión</label><input id="p-ocupacion" name="ocupacion" type="text" maxlength="120">
+      <label for="p-linea">Línea en la que te gustaría trabajar</label>
+      <select id="p-linea" name="linea"><option value="">Selecciona una línea</option><option>Fe y política</option><option>Finanzas públicas</option><option>Seguridad y defensa</option><option>Desarrollo económico</option><option>Democracia y libertad</option><option>Sociedad libre</option><option>Gobierno y transparencia</option><option>Comunicaciones, formación u otra</option></select>
+      <label for="p-motivacion">¿Por qué quieres ser parte de la Fundación?</label><textarea id="p-motivacion" name="motivacion" rows="4" maxlength="2000"></textarea>
+    </div>
+    <div class="solo" data-solo="aliado">
+      <div class="campos-2">
+        <div><label for="p-organizacion">Organización</label><input id="p-organizacion" name="organizacion" type="text" maxlength="160"></div>
+        <div><label for="p-cargo">Tu cargo</label><input id="p-cargo" name="cargo" type="text" maxlength="120"></div>
+      </div>
+      <label for="p-entidad">Tipo de organización</label>
+      <select id="p-entidad" name="entidad"><option value="">Selecciona una opción</option><option>Entidad pública</option><option>Empresa o gremio</option><option>Universidad o centro de investigación</option><option>Organización social o iglesia</option><option>Organización internacional o fundación</option><option>Otra</option></select>
+      <label for="p-propuesta">¿Qué te gustaría que hiciéramos juntos?</label><textarea id="p-propuesta" name="propuesta" rows="4" maxlength="2000"></textarea>
+    </div>
+    <div class="solo" data-solo="amigo">
+      <div class="campos-2">
+        <div><label for="p-aporte">Tipo de apoyo</label><select id="p-aporte" name="aporte"><option>Aporte único</option><option>Aporte mensual</option><option>Voluntariado o apoyo en especie</option></select></div>
+        <div><label for="p-monto">Monto aproximado (opcional)</label><input id="p-monto" name="monto" type="text" maxlength="60" placeholder="Ej.: 100.000 COP o 50 USD"></div>
+      </div>
+      <label for="p-mensaje">Mensaje (opcional)</label><textarea id="p-mensaje" name="mensaje" rows="3" maxlength="2000"></textarea>
+    </div>
+    <label class="acepto"><input type="checkbox" name="datos" value="1" required> Autorizo el tratamiento de mis datos personales según la Ley 1581 de 2012 para que la Fundación me contacte sobre esta solicitud.</label>
+    <input type="text" name="sitio_web" value="" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true">
+    <button class="boton" type="submit">Enviar</button>
+    <p class="form-estado" id="p-estado" role="status"></p>
+  </form>
+  <div class="d-listo" id="p-listo" hidden><p class="d-aviso" id="p-aviso"></p></div>
+</dialog>
 <script src="/js/sitio.js"></script>
+<script src="/js/descarga.js"></script>
+<script src="/js/postulacion.js"></script>
 </body>
 </html>
