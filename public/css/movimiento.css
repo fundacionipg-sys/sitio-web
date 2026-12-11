@@ -1,0 +1,45 @@
+/* Movimiento del sitio: red de ideas en la portada, botones que se llenan, bloques que entran al bajar. Todo se apaga con prefers-reduced-motion. */
+:root { --oro: #C9A227; }
+.portada { position: relative; overflow: hidden; }
+.portada > .envoltura { position: relative; z-index: 1; }
+.red-ideas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Botones: el color entra de izquierda a derecha */
+.boton { position: relative; overflow: hidden; isolation: isolate; transition: color .35s, border-color .35s; }
+.boton::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: scaleX(0); transform-origin: left; transition: transform .38s cubic-bezier(.6,0,.2,1); }
+.boton:hover::before, .boton:focus-visible::before { transform: scaleX(1); }
+.boton::before { background: var(--oro); }
+.boton:hover, .boton:focus-visible { background: var(--tinta); color: #0B0B0B; border-color: var(--oro); }
+.boton.contorno::before { background: var(--tinta); }
+.boton.contorno:hover, .boton.contorno:focus-visible { background: transparent; color: var(--fondo); border-color: var(--tinta); }
+.banda .boton:hover, .banda .boton:focus-visible { background: var(--banda-texto); color: #0B0B0B; border-color: var(--oro); }
+.banda .boton.contorno::before { background: var(--banda-texto); }
+.banda .boton.contorno:hover, .banda .boton.contorno:focus-visible { background: transparent; color: var(--banda); border-color: var(--banda-texto); }
+.flecha::after { display: inline-block; transition: transform .35s; }
+.flecha:hover::after { transform: translateX(5px); }
+
+/* Mosaico de líneas: el negro sube desde abajo y aparece una raya dorada */
+.mosaico article { position: relative; isolation: isolate; overflow: hidden; }
+.mosaico article::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tinta); transform: scaleY(0); transform-origin: bottom; transition: transform .45s cubic-bezier(.6,0,.2,1); }
+.mosaico article::after { content: ""; position: absolute; left: 24px; bottom: 18px; height: 3px; width: 0; background: var(--oro); transition: width .45s .1s; }
+.mosaico article:hover { background: var(--fondo); }
+.mosaico article:hover::before { transform: scaleY(1); }
+.mosaico article:hover::after { width: 56px; }
+.proyecto, .vias article { transition: transform .35s, box-shadow .35s, border-color .35s; }
+.proyecto:hover, .vias article:hover { transform: translateY(-4px); border-color: var(--tinta); }
+
+/* Entrada al bajar */
+.js-mov .rev { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.js-mov .rev.vis { opacity: 1; transform: none; }
+.js-mov .portada .pila > *, .js-mov .portada .cifras { opacity: 0; transform: translateY(18px); animation: mov-sube .9s cubic-bezier(.2,.7,.2,1) forwards; }
+.js-mov .portada .pila > :nth-child(2) { animation-delay: .12s; }
+.js-mov .portada .pila > :nth-child(3) { animation-delay: .3s; }
+.js-mov .portada .pila > :nth-child(4) { animation-delay: .45s; }
+.js-mov .portada .cifras { animation-delay: .6s; }
+@keyframes mov-sube { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .red-ideas { display: none; }
+  .js-mov .rev, .js-mov .portada .pila > *, .js-mov .portada .cifras { opacity: 1; transform: none; animation: none; }
+  .boton::before, .mosaico article::before, .mosaico article::after { transition: none; }
+}
