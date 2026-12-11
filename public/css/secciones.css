@@ -74,3 +74,8 @@ a.observatorio:hover p { color: var(--fondo); }
 .d-acciones { display: flex; flex-wrap: wrap; gap: 12px; }
 #d-vista { width: 100%; height: min(70dvh, 760px); border: 1px solid var(--linea); background: var(--gris); }
 @media (max-width: 640px) { #d-vista { display: none; } }
+.campos-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; }
+.campos-2 > div { display: flex; flex-direction: column; gap: 10px; }
+.solo { display: flex; flex-direction: column; gap: 10px; }
+.form-descarga textarea, .form-descarga input[type=tel] { font: 500 16px var(--sans); padding: 12px 14px; border: 1.5px solid var(--linea); background: var(--fondo); color: var(--tinta); resize: vertical; }
+@media (max-width: 640px) { .campos-2 { grid-template-columns: minmax(0, 1fr); } }

@@ -16,6 +16,7 @@
   "vars": {
     "BREVO_LISTA_DESCARGAS": "",
     "BREVO_LISTA_BOLETIN": "",
+    "BREVO_LISTA_POSTULACIONES": "",
     "REMITENTE_CORREO": "contacto@ideasparagobernar.com",
     "REMITENTE_NOMBRE": "Ideas para Gobernar"
   }
