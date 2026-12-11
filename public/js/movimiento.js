@@ -55,5 +55,6 @@
   roRed.observe(hero);
   var ioRed = new IntersectionObserver(function (es) { visible = es[0].isIntersecting; cancelAnimationFrame(raf); if (visible) dib(); });
   ioRed.observe(hero);
+  document.addEventListener('visibilitychange', function () { cancelAnimationFrame(raf); if (!document.hidden && visible) dib(); });
   prep(); dib();
 })();
