@@ -16,7 +16,7 @@
 .banda .boton.contorno::before { background: var(--banda-texto); }
 .banda .boton.contorno:hover, .banda .boton.contorno:focus-visible { background: transparent; color: var(--banda); border-color: var(--banda-texto); }
 .flecha::after { display: inline-block; transition: transform .35s; }
-.flecha:hover::after { transform: translateX(5px); }
+.flecha:hover::after, .flecha:focus-visible::after { transform: translateX(5px); }
 
 /* Mosaico de líneas: el negro sube desde abajo y aparece una raya dorada */
 .mosaico article { position: relative; isolation: isolate; overflow: hidden; }
