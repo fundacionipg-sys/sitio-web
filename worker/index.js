@@ -1,7 +1,7 @@
 // Worker del sitio. Sirve los archivos estáticos de dist/ y atiende /api/descarga:
 // registra al lector en Brevo y le envía por correo el enlace al informe.
 // Secretos (en Cloudflare, nunca en el repositorio): BREVO_API_KEY.
-// Variables (wrangler.jsonc): BREVO_LISTA_DESCARGAS, BREVO_LISTA_BOLETIN, REMITENTE_CORREO, REMITENTE_NOMBRE.
+// Variables (wrangler.jsonc): BREVO_LISTA_DESCARGAS, BREVO_LISTA_BOLETIN, BREVO_LISTA_POSTULACIONES, BREVO_LISTA_APOYOS, REMITENTE_CORREO, REMITENTE_NOMBRE.
 
 const CORREO_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const json = (datos, estado = 200) => new Response(JSON.stringify(datos), {
@@ -94,6 +94,12 @@ function cajaCorreo(titulo, cuerpo, origen) {
 </table></td></tr></table></body></html>`;
 }
 
+// "Quiero apoyar" (amigo) va a la lista de Apoyos y donantes; miembro activo y aliado, a Postulaciones.
+function listaPostulacion(env, tipo) {
+  const id = tipo === 'amigo' ? env.BREVO_LISTA_APOYOS : env.BREVO_LISTA_POSTULACIONES;
+  return Number(id) || 0;
+}
+
 async function postulacion(request, env) {
   let d;
   try { d = await request.json(); } catch { return json({ ok: false, error: 'Solicitud inválida' }, 400); }
@@ -126,8 +132,8 @@ async function postulacion(request, env) {
         htmlContent: cajaCorreo(saludo, `<p style="font-size:16px;line-height:1.6;margin:0 0 16px">Hola, ${esc(limpio.nombre)}:</p><p style="font-size:16px;line-height:1.6;margin:0">${texto}</p>`, origen),
         tags: ['postulacion-acuse', tipo],
       }),
-      env.BREVO_LISTA_POSTULACIONES ? brevo(env, '/contacts', {
-        email: limpio.correo, updateEnabled: true, listIds: [Number(env.BREVO_LISTA_POSTULACIONES)],
+      listaPostulacion(env, tipo) ? brevo(env, '/contacts', {
+        email: limpio.correo, updateEnabled: true, listIds: [listaPostulacion(env, tipo)],
         attributes: { FIRSTNAME: limpio.nombre },
       }) : null,
     ]);

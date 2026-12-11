@@ -37,6 +37,8 @@ Los informes con `archivo` (un PDF en `public/informes/`) abren una ventana que 
 1. Crea o actualiza el contacto en Brevo (listas `BREVO_LISTA_DESCARGAS` y, si acepta, `BREVO_LISTA_BOLETIN`; campos `FIRSTNAME`, `PUBLICO`, `ULTIMO_INFORME`).
 2. Le envía un correo desde contacto@ideasparagobernar.com con el enlace al informe.
 
+Los formularios de Participa (`/api/postulacion`) también guardan el contacto: "Quiero apoyar" va a la lista `BREVO_LISTA_APOYOS` y las postulaciones de miembro activo o aliado a `BREVO_LISTA_POSTULACIONES`. Los IDs de las listas están en `vars` de `wrangler.jsonc` (las vistas previas los dejan vacíos para no escribir en Brevo).
+
 La clave de Brevo es el secreto `BREVO_API_KEY` en Cloudflare. Sin ella, el lector igual ve y descarga el informe, pero no se envía correo ni se guarda el contacto.
 
 ## Movimiento
