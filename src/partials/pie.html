@@ -17,6 +17,44 @@
     </div>
   </div>
 </footer>
+<dialog class="descarga" id="descarga" aria-labelledby="d-titulo">
+  <div class="descarga-cabeza">
+    <div>
+      <p class="antetitulo">Descargar informe</p>
+      <h2 id="d-titulo"></h2>
+    </div>
+    <button type="button" class="cerrar" id="d-cerrar" aria-label="Cerrar">×</button>
+  </div>
+  <form class="form-descarga" id="form-descarga">
+    <p class="d-intro">Déjanos tus datos y te enviamos también una copia a tu correo.</p>
+    <label for="d-nombre">Nombre</label>
+    <input id="d-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120">
+    <label for="d-correo">Correo electrónico</label>
+    <input id="d-correo" name="correo" type="email" autocomplete="email" required maxlength="160">
+    <label for="d-publico">¿Desde dónde nos lees?</label>
+    <select id="d-publico" name="publico" required>
+      <option value="">Selecciona una opción</option>
+      <option>Ciudadano</option>
+      <option>Estudiante o académico</option>
+      <option>Periodista o medio de comunicación</option>
+      <option>Servidor público o Congreso</option>
+      <option>Organización social o iglesia</option>
+      <option>Empresa o gremio</option>
+      <option>Otro</option>
+    </select>
+    <label class="acepto"><input type="checkbox" name="datos" value="1" required> Autorizo el tratamiento de mis datos personales según la Ley 1581 de 2012. Puedo pedir que los borren escribiendo a {{correo}}.</label>
+    <label class="acepto"><input type="checkbox" name="boletin" value="1"> Quiero recibir el boletín mensual con los nuevos informes.</label>
+    <input type="text" name="sitio_web" value="" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true">
+    <button class="boton" type="submit">Ver y descargar</button>
+    <p class="form-estado" id="d-estado" role="status"></p>
+  </form>
+  <div class="d-listo" id="d-listo" hidden>
+    <p class="d-aviso" id="d-aviso"></p>
+    <div class="d-acciones"><a class="boton" id="d-bajar" href="#" download>Descargar PDF</a><a class="boton contorno" id="d-abrir" href="#" target="_blank" rel="noopener">Abrir en otra pestaña</a></div>
+    <iframe id="d-vista" title="Vista previa del informe" loading="lazy"></iframe>
+  </div>
+</dialog>
 <script src="/js/sitio.js"></script>
+<script src="/js/descarga.js"></script>
 </body>
 </html>
