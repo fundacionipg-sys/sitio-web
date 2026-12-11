@@ -57,3 +57,15 @@
 .proyecto:hover .logo-proyecto { transform: scale(1.04); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-proyecto { background: #fff; padding: 8px 12px; border-radius: 6px; } }
 :root[data-theme="dark"] .logo-proyecto { background: #fff; padding: 8px 12px; border-radius: 6px; }
+
+/* Equipo IpG */
+.equipo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); }
+.persona { display: flex; flex-direction: column; gap: 8px; }
+.persona img { width: min(200px, 70%); aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 50%; margin-bottom: 16px; outline: 1px solid var(--banda-suave, #555); outline-offset: 6px; filter: grayscale(1); transition: outline-color .3s, transform .4s cubic-bezier(.3,1.4,.5,1); }
+.persona:hover img { outline-color: var(--oro); transform: scale(1.03); }
+.persona h3 { font-size: 22px; }
+.persona .cargo { color: var(--oro); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.persona .formacion { font-weight: 600; font-size: 14.5px; }
+.persona p:last-child { color: var(--banda-suave, #bbb); font-size: 15px; }
+@media (max-width: 860px) { .equipo { grid-template-columns: minmax(0, 1fr); } .persona img { width: 160px; } }
+@media (prefers-reduced-motion: reduce) { .persona img { transition: none; } .persona:hover img { transform: none; } }
