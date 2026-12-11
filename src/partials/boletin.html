@@ -1,0 +1,20 @@
+<section class="banda boletin" id="boletin" aria-labelledby="t-boletin">
+  <div class="envoltura boletin-rejilla">
+    <div class="pila">
+      <p class="antetitulo">Boletín</p>
+      <h2 id="t-boletin">Recibe nuestros informes en tu correo</h2>
+      <p class="entrada">Una vez al mes te enviamos el informe nuevo, las cifras de los observatorios y lo que estamos debatiendo. Sin spam; puedes darte de baja cuando quieras.</p>
+    </div>
+    <form class="form-boletin" id="form-boletin" method="post" action="{{brevo_form}}" data-brevo="{{brevo_form}}">
+      <label for="b-nombre">Nombre</label>
+      <input id="b-nombre" name="NOMBRE" type="text" autocomplete="given-name" required>
+      <label for="b-correo">Correo electrónico</label>
+      <input id="b-correo" name="EMAIL" type="email" autocomplete="email" required>
+      <label class="acepto"><input type="checkbox" name="OPT_IN" value="1" required> Acepto recibir el boletín y el tratamiento de mis datos según la Ley 1581 de 2012.</label>
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true">
+      <input type="hidden" name="locale" value="es">
+      <button class="boton" type="submit">Suscribirme</button>
+      <p class="form-estado" id="b-estado" role="status"></p>
+    </form>
+  </div>
+</section>

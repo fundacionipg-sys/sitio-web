@@ -1,0 +1,23 @@
+[
+  {
+    "nombre": "Termómetro de seguridad",
+    "estado": "activo",
+    "frecuencia": "quincenal",
+    "ruta": "/observatorios/termometro-seguridad/",
+    "descripcion": "Homicidio, extorsión, secuestro, masacres, terrorismo, hurtos y economías ilegales, mes a mes y por gobierno, con datos oficiales de la Policía y el Ministerio de Defensa."
+  },
+  {
+    "nombre": "Radar de contratación",
+    "estado": "preparacion",
+    "frecuencia": "mensual",
+    "ruta": "",
+    "descripcion": "Seguimiento a la contratación pública en el SECOP: contratación directa, procesos con un solo oferente y alertas por entidad."
+  },
+  {
+    "nombre": "Monitor de la paz",
+    "estado": "preparacion",
+    "frecuencia": "trimestral",
+    "ruta": "",
+    "descripcion": "La implementación del Acuerdo Final y la contratación de las entidades de la paz, con indicadores verificables."
+  }
+]

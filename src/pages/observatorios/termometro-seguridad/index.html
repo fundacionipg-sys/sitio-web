@@ -1,0 +1,54 @@
+<!--{"titulo":"Termómetro de seguridad","descripcion":"Homicidio, extorsión, secuestro, masacres y otros delitos en Colombia, mes a mes y por gobierno, con datos oficiales. Observatorio de Ideas para Gobernar.","ruta":"/observatorios/termometro-seguridad/","extra":"<script src=\"/vendor/chart.umd.js\" defer></script><script src=\"/js/termometro.js\" defer></script>"}-->
+<main>
+  <section class="banda portada portada-corta">
+    <div class="envoltura pila">
+      <p class="antetitulo">Observatorio · Actualización quincenal</p>
+      <h1>Termómetro de seguridad</h1>
+      <p class="entrada">Cómo evolucionan los principales delitos en Colombia, con datos oficiales de la Policía Nacional y el Ministerio de Defensa. <span id="corte"></span></p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="envoltura">
+      <div class="cabeza">
+        <p class="antetitulo">Año corrido</p>
+        <h2>Así va el año frente al anterior</h2>
+      </div>
+      <div class="kpis" id="kpis"></div>
+
+      <div class="cabeza">
+        <p class="antetitulo">Serie mensual</p>
+        <h2>Mes a mes desde 2010</h2>
+      </div>
+      <div class="controles">
+        <label for="delito" class="antetitulo">Delito</label>
+        <select id="delito"></select>
+      </div>
+      <div class="grafica"><canvas id="g-mensual" aria-label="Serie mensual del delito seleccionado"></canvas></div>
+      <p class="grafica-pie" id="pie-mensual"></p>
+
+      <div class="cabeza">
+        <p class="antetitulo">Comparación entre gobiernos</p>
+        <h2>Cada gobierno, en casos y en tasa</h2>
+      </div>
+      <div class="dos-graficas">
+        <div>
+          <p class="antetitulo">Promedio mensual de casos</p>
+          <div class="grafica"><canvas id="g-casos"></canvas></div>
+        </div>
+        <div>
+          <p class="antetitulo">Tasa anual por 100.000 habitantes</p>
+          <div class="grafica"><canvas id="g-tasa"></canvas></div>
+        </div>
+      </div>
+      <p class="grafica-pie">ADLE corresponde al gobierno iniciado el 7 de agosto de 2026; sus cifras cubren pocos meses y son preliminares. Agosto se asigna al gobierno entrante.</p>
+
+      <div class="metodo">
+        <h3>Fuentes y método</h3>
+        <p>Datos abiertos de la Policía Nacional y del Ministerio de Defensa publicados en datos.gov.co, y monitoreo de cultivos de coca de SIMCI. Las tasas usan las proyecciones de población del DANE. El último mes de cada fuente se considera preliminar porque suele corregirse en la siguiente publicación. Los hurtos dependen de la denuncia y desde 2017 aumentan por la denuncia virtual.</p>
+        <p>Los datos procesados se pueden descargar: <a href="/datos/termometro/mensual.json">serie mensual</a>, <a href="/datos/termometro/gobiernos.json">comparación por gobierno</a> y <a href="/datos/termometro/kpis.json">indicadores</a>.</p>
+      </div>
+    </div>
+  </section>
+{{boletin}}
+</main>
