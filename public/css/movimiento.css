@@ -49,3 +49,11 @@
 .presentes .icono { color: var(--oro); width: 48px; height: 48px; }
 .mosaico article:hover .icono, .proyecto:hover .icono, .vias article:hover .icono { color: var(--oro); transform: translateY(-3px) scale(1.08); }
 @media (prefers-reduced-motion: reduce) { .icono { transition: none; } .mosaico article:hover .icono, .proyecto:hover .icono, .vias article:hover .icono { transform: none; } }
+
+/* Logos de proyectos */
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.logo-presentes { width: min(320px, 80%); height: auto; display: block; margin-bottom: 8px; }
+.logo-proyecto { height: 64px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; align-self: flex-start; margin-bottom: 4px; transition: transform .4s cubic-bezier(.3,1.4,.5,1); }
+.proyecto:hover .logo-proyecto { transform: scale(1.04); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-proyecto { background: #fff; padding: 8px 12px; border-radius: 6px; } }
+:root[data-theme="dark"] .logo-proyecto { background: #fff; padding: 8px 12px; border-radius: 6px; }
