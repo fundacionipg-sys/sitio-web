@@ -43,3 +43,9 @@
   .js-mov .rev, .js-mov .portada .pila > *, .js-mov .portada .cifras { opacity: 1; transform: none; animation: none; }
   .boton::before, .mosaico article::before, .mosaico article::after { transition: none; }
 }
+
+/* Íconos de línea */
+.icono { width: 40px; height: 40px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--tinta); margin-bottom: 4px; transition: color .3s, transform .4s cubic-bezier(.3,1.4,.5,1); }
+.presentes .icono { color: var(--oro); width: 48px; height: 48px; }
+.mosaico article:hover .icono, .proyecto:hover .icono, .vias article:hover .icono { color: var(--oro); transform: translateY(-3px) scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .icono { transition: none; } .mosaico article:hover .icono, .proyecto:hover .icono, .vias article:hover .icono { transform: none; } }
