@@ -14,13 +14,14 @@
   },
   "observability": { "enabled": true },
   "previews": {
-    "vars": { "BREVO_LISTA_DESCARGAS": "", "BREVO_LISTA_BOLETIN": "", "BREVO_LISTA_POSTULACIONES": "",
+    "vars": { "BREVO_LISTA_DESCARGAS": "", "BREVO_LISTA_BOLETIN": "", "BREVO_LISTA_POSTULACIONES": "", "BREVO_LISTA_APOYOS": "",
               "REMITENTE_CORREO": "contacto@ideasparagobernar.com", "REMITENTE_NOMBRE": "Ideas para Gobernar" }
   },
   "vars": {
-    "BREVO_LISTA_DESCARGAS": "",
-    "BREVO_LISTA_BOLETIN": "",
-    "BREVO_LISTA_POSTULACIONES": "",
+    "BREVO_LISTA_DESCARGAS": "4",
+    "BREVO_LISTA_BOLETIN": "3",
+    "BREVO_LISTA_POSTULACIONES": "6",
+    "BREVO_LISTA_APOYOS": "5",
     "REMITENTE_CORREO": "contacto@ideasparagobernar.com",
     "REMITENTE_NOMBRE": "Ideas para Gobernar"
   }
