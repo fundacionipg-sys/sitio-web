@@ -5,7 +5,7 @@
   document.documentElement.classList.add('js-mov');
 
   // Bloques que entran al bajar, escalonados dentro de cada grupo
-  var sel = '.seccion .cabeza, .seccion .envoltura > h2, .mosaico > *, .proyecto, .vias article, .cronologia li, .informe, .observatorio, .frase p, .presentes, .seccion .dos > *, .principios > *, .reglas > *';
+  var sel = '.seccion .cabeza, .seccion .envoltura > h2, .mosaico > *, .proyecto, .vias article, .persona, .cronologia li, .informe, .observatorio, .frase p, .presentes, .seccion .dos > *, .principios > *, .reglas > *';
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
