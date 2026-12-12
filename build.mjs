@@ -63,7 +63,7 @@ function pagina(archivo) {
   const desc = meta.descripcion || config.descripcion;
   const url = config.url + (meta.ruta || '/');
   const head = rellenar(cabecera)
-    .replace('%TITULO%', esc(titulo)).replace(/%DESC%/g, esc(desc)).replace(/%URL%/g, url)
+    .replace(/%TITULO%/g, esc(titulo)).replace(/%DESC%/g, esc(desc)).replace(/%URL%/g, url)
     .replace('%EXTRA%', meta.extra || '');
   return head + rellenar(txt) + rellenar(pie);
 }
